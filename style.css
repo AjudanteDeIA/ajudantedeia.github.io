@@ -1,0 +1,17 @@
+:root{--bg:#0B0C0F;--card:#171A20;--tx:#EDEAE4;--mut:#8C919C;--ac:#E0955C;--ac2:#E0955C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 "Space Grotesk",system-ui,Segoe UI,Arial,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;border-bottom:1px solid #262a33}
+header b{font-size:19px}header a{color:var(--mut);text-decoration:none;font-size:15px}
+.tag{color:var(--ac);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-top:26px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 14px}h2{font-size:21px;margin:30px 0 10px}
+.pills span{display:inline-block;background:#232733;color:var(--mut);border-radius:99px;padding:4px 12px;font-size:14px;margin:0 6px 6px 0}
+.card{background:var(--card);border:1px solid #262a33;border-radius:14px;padding:18px;margin:16px 0}
+.card a{color:var(--tx);text-decoration:none}.card small{color:var(--mut)}
+ol,ul{padding-left:22px}li{margin:6px 0}
+.box{position:relative;background:#0B0C0F;border:1px solid #2a2f3a;border-radius:12px;padding:16px;margin:12px 0}
+.box pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:15px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#e8e8e8}
+button{background:var(--ac);color:#111;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:10px}
+button.ok{background:var(--ac2)}
+.aviso{border-left:4px solid var(--ac);background:#1a1612;padding:12px 14px;border-radius:8px;color:#e9dcc3;font-size:15.5px}
+footer{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid #262a33;padding-top:16px}
