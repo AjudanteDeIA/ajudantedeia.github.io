@@ -1,0 +1,74 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill de design: página menos feita às pressas | Ajudante de IA</title>
+<meta name="description" content="Um prompt para o Claude planejar o visual antes de criar a sua página: cores, fontes e regras de design.">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body><div class="w">
+<header><b>Ajudante de IA</b><a href="../">← Todas as dicas</a></header>
+<div class="tag">Dica 2 · palavra: BONITO</div>
+<h1>Skill de design: sua página menos feita às pressas</h1>
+<p>Quando você pede uma página ao Claude sem dar direção, ela costuma sair simples e sem destaque. Este prompt faz o Claude escrever primeiro um plano visual (estilo, cores, fontes e estrutura) e só depois criar a página, com regras de contraste, botão e celular.</p>
+
+<h2>1. Cole este prompt no começo da conversa</h2>
+<div class="box"><button id="copiar" type="button">Copiar o prompt</button>
+<pre id="prompt">Vou pedir uma página de site. ANTES de escrever qualquer código, escreva um plano visual de no máximo 8 linhas:
+1. Tipo de negócio e para quem é a página.
+2. Estilo (uma frase: por exemplo suave, clássico, escuro, minimalista).
+3. Cores: uma principal, uma de destaque para o botão e uma de fundo. O texto precisa ter contraste mínimo de 4,5 para 1 com o fundo.
+4. Duas fontes: uma para títulos e uma para o texto.
+5. Estrutura: topo com título e botão, três cartões com ícone, horário e uma chamada final.
+
+Depois de escrever o plano, crie a página em um arquivo único (HTML com o CSS dentro), seguindo estas regras:
+- Sem emoji como ícone: use ícones desenhados em SVG.
+- Texto base de 16 px, linha com 1,5 de altura.
+- Botão com pelo menos 48 px de altura e o cursor de clique.
+- Foco visível ao navegar pelo teclado.
+- Funcionar no celular e no computador.
+- Respeitar a opção de reduzir movimento do aparelho.
+- Nada de texto cinza claro sobre fundo claro.
+
+No fim, diga em 3 linhas o que você decidiu e por quê.
+
+O meu pedido: uma página para &lt;DESCREVA O SEU NEGÓCIO: nome, 3 serviços com preço, horário e o botão de ação&gt;.</pre></div>
+<p>Troque o trecho entre &lt; &gt; pelo seu pedido (nome do negócio, 3 serviços com preço, horário e o botão de ação) antes de enviar.</p>
+
+<h2>O que eu testei de verdade</h2>
+<div class="aviso">Testei no <b>Claude Code</b>, que exige plano pago (não existe no plano grátis). Em conversa comum e em outros planos eu <b>não</b> testei. Pode funcionar, mas não afirmo.</div>
+<ul>
+<li><b>A skill (no vídeo):</b> pedi a página de um spa (3 tratamentos com preço, horário e botão), primeiro sem a skill e depois com a skill ui-ux-pro-max. É 1 teste, serve de exemplo. A página "antes" eu escrevi sem consultar a skill, na mesma conversa.</li>
+<li><b>Números do banco da skill</b> (contados nos arquivos da versão 2.15.0): 194 paletas, 74 pares de fontes e 141 regras de design.</li>
+<li><b>Limite que achei:</b> numa busca por barbearia (produto, cor e fonte) a skill deu 0 resultados. Para esse tipo de negócio, ela não tem um modelo pronto.</li>
+<li><b>O prompt desta página:</b> testei 1 vez, numa página de barbearia, no Claude Code. O Claude escreveu o plano visual antes do código e seguiu as regras. É 1 teste, e o resultado muda de pedido para pedido.</li>
+</ul>
+
+<h2>2. Outro jeito: instalar a skill original (para quem usa o Claude Code)</h2>
+<p>A skill <b>ui-ux-pro-max</b> foi criada por <b>nextlevelbuilder</b> (licença MIT). O repositório do autor está em <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="color:#E0955C">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a>. Leia as instruções do autor antes de instalar qualquer coisa.</p>
+
+<h2>Créditos</h2>
+<ul>
+<li><b>Skill:</b> ui-ux-pro-max, de <b>nextlevelbuilder</b>, licença MIT. <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="color:#E0955C">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a></li>
+<li><b>Prompt desta página:</b> escrito pelo Ajudante de IA com regras comuns de design (contraste, tamanho de botão, foco no teclado, celular). Não é uma cópia da skill.</li>
+<li><b>Fontes do site:</b> Space Grotesk e JetBrains Mono (licença SIL Open Font, via Google Fonts).</li>
+</ul>
+<footer>Ajudante de IA · Conteúdo criado com ajuda de IA. Confira sempre antes de usar.</footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('copiar'),p=document.getElementById('prompt');
+  function selecionar(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+  function ok(){b.textContent='Copiado!';b.className='ok';setTimeout(function(){b.textContent='Copiar o prompt';b.className='';},2500);}
+  function manual(){selecionar();b.textContent='Texto selecionado: aperte Ctrl+C';setTimeout(function(){b.textContent='Copiar o prompt';},4000);}
+  function plano_b(t){
+    try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var feito=document.execCommand('copy');document.body.removeChild(a);if(feito){ok();return;}}catch(e){}
+    manual();
+  }
+  b.addEventListener('click',function(){
+    var t=p.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){plano_b(t);});}
+    else{plano_b(t);}
+  });
+  p.addEventListener('click',selecionar);
+})();
+</script>
+</body></html>
