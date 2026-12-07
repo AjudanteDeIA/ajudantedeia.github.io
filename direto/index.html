@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resposta direta: faça o Claude ir ao ponto | Ajudante de IA</title>
+<meta name="description" content="Um prompt para o Claude responder direto: a ação primeiro, passos numerados e tempos em minutos.">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body><div class="w">
+<header><b>Ajudante de IA</b><a href="../">← Todas as dicas</a></header>
+<div class="tag">Dica 1 · palavra: DIRETO</div>
+<h1>Resposta direta: faça o Claude ir ao ponto</h1>
+<p>Quando o Claude escreve demais, fica difícil saber por onde começar. Este prompt muda o formato das respostas: a ação vem primeiro, os passos são numerados, os tempos vêm em minutos e a resposta termina com um próximo passo pequeno.</p>
+
+<h2>1. Cole este prompt no começo da conversa</h2>
+<div class="box"><button id="copiar" type="button">Copiar o prompt</button>
+<pre id="prompt">A partir de agora, siga estas regras em TODAS as suas respostas, até eu escrever "modo normal":
+
+1. Comece pela próxima ação que eu posso fazer agora. Sem introdução.
+2. Se tiver mais de um passo, numere. Cada passo é uma ação só.
+3. Termine com UM próximo passo que eu faça em até 2 minutos.
+4. Sem desvios: se existir um segundo assunto, termine o primeiro e ofereça o segundo como pergunta.
+5. A cada resposta, diga em que passo estamos e o que vem agora.
+6. Dê tempos em minutos ("uns 15 minutos"), nunca "um pouco" ou "rapidinho".
+7. Mostre o que já deu certo, em palavras concretas.
+8. Se algo der erro, diga a causa e o conserto, sem rodeios.
+9. Listas com no máximo 5 itens; se houver mais, junte por grupos.
+10. Sem resumo no fim e sem despedida ("espero ter ajudado").
+
+Se eu pedir "explique", explique por completo. Responda só: "Modo direto ligado."</pre></div>
+<p>Depois que o Claude responder "Modo direto ligado.", faça a sua pergunta. Para desligar, escreva <b>modo normal</b>.</p>
+
+<h2>O que eu testei de verdade</h2>
+<div class="aviso">Testei no <b>Claude Code</b>, que exige plano pago (não existe no plano grátis). Em conversa comum e em outros planos eu <b>não</b> testei. Pode funcionar, mas não afirmo.</div>
+<ul>
+<li>Pergunta do teste: "Como eu aprendo inglês sozinho?" (só 1 pergunta, então é um exemplo, não uma regra).</li>
+<li>Sem nada: 296 palavras. Com a skill instalada: 213 palavras. Com o prompt colado: 141 palavras.</li>
+<li>Não é um tratamento nem promete nada sobre atenção: só muda o formato da resposta.</li>
+</ul>
+
+<h2>2. Outro jeito: instalar a skill original (para quem usa o Claude Code)</h2>
+<p>As regras acima são uma versão em português, adaptada da skill <b>i-have-adhd</b>, criada por <b>ayghri</b> (licença MIT). A skill original está em <a href="https://github.com/ayghri/i-have-adhd" style="color:#E0955C">github.com/ayghri/i-have-adhd</a>. Depois de instalada, ela liga com <code>/i-have-adhd</code>. Leia as instruções do autor antes de instalar qualquer coisa.</p>
+
+<h2>Créditos</h2>
+<ul>
+<li><b>Skill original:</b> i-have-adhd, de <b>ayghri</b>, licença MIT. <a href="https://github.com/ayghri/i-have-adhd" style="color:#E0955C">github.com/ayghri/i-have-adhd</a></li>
+<li><b>Prompt desta página:</b> versão em português, adaptada pelo Ajudante de IA a partir das regras da skill acima.</li>
+<li><b>Fontes do site:</b> Space Grotesk e JetBrains Mono (licença SIL Open Font, via Google Fonts).</li>
+</ul>
+<footer>Ajudante de IA · Conteúdo criado com ajuda de IA. Confira sempre antes de usar.</footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('copiar'),p=document.getElementById('prompt');
+  function selecionar(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+  function ok(){b.textContent='Copiado!';b.className='ok';setTimeout(function(){b.textContent='Copiar o prompt';b.className='';},2500);}
+  function manual(){selecionar();b.textContent='Texto selecionado: aperte Ctrl+C';setTimeout(function(){b.textContent='Copiar o prompt';},4000);}
+  function plano_b(t){
+    try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var feito=document.execCommand('copy');document.body.removeChild(a);if(feito){ok();return;}}catch(e){}
+    manual();
+  }
+  b.addEventListener('click',function(){
+    var t=p.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){plano_b(t);});}
+    else{plano_b(t);}
+  });
+  p.addEventListener('click',selecionar);
+})();
+</script>
+</body></html>
